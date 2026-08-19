@@ -1,0 +1,17 @@
+{
+  "name": "edupath-ai",
+  "version": "1.0.0",
+  "description": "EduPath AI - B.Tech Minor Project Frontend Prototype",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server -p 3000"
+  },
+  "keywords": [
+    "career",
+    "guidance",
+    "education",
+    "assessment"
+  ],
+  "author": "B.Tech Student",
+  "license": "ISC"
+}

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPath AI - Student Registration Wizard</title>
+    <!-- CSS Dependencies -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Header / Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Registration Wizard Wrapper -->
+    <div class="container my-auto py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold display-font">Create Student Profile</h2>
+                    <p class="text-secondary">Complete the 4-step wizard to initialize your learning path</p>
+                </div>
+
+                <div class="card glass-card p-4 p-md-5 border border-light shadow-lg">
+                    <!-- Progress Nodes -->
+                    <div class="wizard-steps position-relative">
+                        <div class="wizard-progress-bar" id="wizardProgressBar"></div>
+                        
+                        <div class="wizard-step-container active" id="stepNode-1">
+                            <div class="wizard-step-node active">1</div>
+                            <div class="wizard-step-label">Personal</div>
+                        </div>
+                        <div class="wizard-step-container" id="stepNode-2">
+                            <div class="wizard-step-node">2</div>
+                            <div class="wizard-step-label">Academic</div>
+                        </div>
+                        <div class="wizard-step-container" id="stepNode-3">
+                            <div class="wizard-step-node">3</div>
+                            <div class="wizard-step-label">Skills</div>
+                        </div>
+                        <div class="wizard-step-container" id="stepNode-4">
+                            <div class="wizard-step-node">4</div>
+                            <div class="wizard-step-label">Goal</div>
+                        </div>
+                    </div>
+
+                    <!-- Step Forms -->
+                    <form id="registrationForm" onsubmit="handleRegistrationSubmit(event)">
+                        
+                        <!-- Step 1: Personal Info -->
+                        <div class="wizard-step-panel" id="stepPanel-1">
+                            <h4 class="fw-bold mb-4 border-bottom pb-2"><i class="fas fa-id-card me-2 text-primary"></i>Personal Information</h4>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="fullName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control form-control-custom" id="fullName" placeholder="Aarav Sharma" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control form-control-custom" id="email" placeholder="aarav@gmail.com" required>
+                                    <div class="invalid-feedback" id="emailFeedback">Email is already registered!</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="mobile" class="form-label">Mobile Number</label>
+                                    <input type="tel" class="form-control form-control-custom" id="mobile" placeholder="9876543210" pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian mobile number" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="password" class="form-label">Password</label>
+                                    <input type="password" class="form-control form-control-custom" id="password" placeholder="Min 6 characters" minlength="6" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Academic Info -->
+                        <div class="wizard-step-panel d-none" id="stepPanel-2">
+                            <h4 class="fw-bold mb-4 border-bottom pb-2"><i class="fas fa-graduation-cap me-2 text-primary"></i>Academic Information</h4>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="collegeName" class="form-label">College / University</label>
+                                    <input type="text" class="form-control form-control-custom" id="collegeName" placeholder="Delhi Technological University" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="branchName" class="form-label">Branch / Specialization</label>
+                                    <select class="form-select form-control-custom" id="branchName" required>
+                                        <option value="" disabled selected>Select Branch</option>
+                                        <option value="Computer Science">Computer Science & Eng (CSE)</option>
+                                        <option value="Information Technology">Information Technology (IT)</option>
+                                        <option value="Electronics & Communication">Electronics & Comm (ECE)</option>
+                                        <option value="Electrical Engineering">Electrical Engineering (EE)</option>
+                                        <option value="Mechanical Engineering">Mechanical Engineering (ME)</option>
+                                        <option value="Civil Engineering">Civil Engineering (CE)</option>
+                                        <option value="Chemical Engineering">Chemical Engineering</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="semester" class="form-label">Current Semester</label>
+                                    <select class="form-select form-control-custom" id="semester" required>
+                                        <option value="" disabled selected>Select Semester</option>
+                                        <option value="1">1st Semester</option>
+                                        <option value="2">2nd Semester</option>
+                                        <option value="3">3rd Semester</option>
+                                        <option value="4">4th Semester</option>
+                                        <option value="5">5th Semester</option>
+                                        <option value="6">6th Semester</option>
+                                        <option value="7">7th Semester</option>
+                                        <option value="8">8th Semester</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="cgpa" class="form-label">Current CGPA</label>
+                                    <input type="number" step="0.01" min="0" max="10" class="form-control form-control-custom" id="cgpa" placeholder="e.g. 8.50" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Skills & Interests -->
+                        <div class="wizard-step-panel d-none" id="stepPanel-3">
+                            <h4 class="fw-bold mb-4 border-bottom pb-2"><i class="fas fa-tools me-2 text-primary"></i>Skills & Interests</h4>
+                            
+                            <div class="mb-4">
+                                <label for="skillSearchInput" class="form-label">Search or Type a Skill</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-transparent border-end-0 border-color"><i class="fas fa-search text-secondary"></i></span>
+                                    <input type="text" class="form-control form-control-custom border-start-0" id="skillSearchInput" placeholder="Type a skill and press Enter (e.g. React)...">
+                                    <button class="btn btn-gradient" type="button" id="btnAddSkill">Add</button>
+                                </div>
+                                <small class="text-muted mt-1 d-block">Press Enter or click Add to append a custom skill tag.</small>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label d-block">Selected Skills</label>
+                                <div id="selectedSkillsContainer" class="p-3 border rounded bg-light-subtle min-height-50" style="min-height: 80px;">
+                                    <!-- Skill tags appear here dynamically -->
+                                    <span class="text-muted" id="noSkillsText">No skills selected yet.</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Suggested Skills (Click to Add)</label>
+                                <div id="suggestedSkillsContainer">
+                                    <!-- Suggestions appear here dynamically -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Career Goal -->
+                        <div class="wizard-step-panel d-none" id="stepPanel-4">
+                            <h4 class="fw-bold mb-4 border-bottom pb-2"><i class="fas fa-bullseye me-2 text-primary"></i>Career Goal</h4>
+                            
+                            <div class="row g-4">
+                                <!-- Technology Group -->
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="card glass-card p-3 h-100 border border-light">
+                                        <h5 class="fw-bold text-primary mb-3"><i class="fas fa-laptop-code me-2"></i>Technology</h5>
+                                        <div class="d-flex flex-column gap-2 text-start">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="careerGoal" id="goal-sd" value="Software Developer" required>
+                                                <label class="form-check-label" for="goal-sd">Software Developer</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="careerGoal" id="goal-ds" value="Data Scientist">
+                                                <label class="form-check-label" for="goal-ds">Data Scientist</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="careerGoal" id="goal-da" value="Data Analyst">
+                                                <label class="form-check-label" for="goal-da">Data Analyst</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="careerGoal" id="goal-ai" value="AI Engineer">
+                                                <label class="form-check-label" for="goal-ai">AI Engineer</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="careerGoal" id="goal-cs" value="Cyber Security Engineer">
+                                                <label class="form-check-label" for="goal-cs">Cyber Security</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="careerGoal" id="goal-ce" value="Cloud Engineer">
+                                                <label class="form-check-label" for="goal-ce">Cloud Engineer</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="careerGoal" id="goal-dev" value="DevOps Engineer">
+                                                <label class="form-check-label" for="goal-dev">DevOps Engineer</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Government Group -->
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="card glass-card p-3 h-100 border border-light">
+                                        <h5 class="fw-bold text-success mb-3"><i class="fas fa-university me-2"></i>Government</h5>
+                                        <div class="d-flex flex-column gap-2 text-start">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="careerGoal" id="goal-upsc" value="UPSC">
+                                                <label class="form-check-label" for="goal-upsc">UPSC (IAS/IPS)</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="careerGoal" id="goal-ssc" value="SSC CGL">
+                                                <label class="form-check-label" for="goal-ssc">SSC CGL</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="careerGoal" id="goal-bank" value="Banking">
+                                                <label class="form-check-label" for="goal-bank">Banking (PO/Clerk)</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="careerGoal" id="goal-rail" value="Railways">
+                                                <label class="form-check-label" for="goal-rail">Railways (RRB)</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Management Group -->
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="card glass-card p-3 h-100 border border-light">
+                                        <h5 class="fw-bold text-purple mb-3" style="color: #6f42c1;"><i class="fas fa-briefcase me-2"></i>Management</h5>
+                                        <div class="d-flex flex-column gap-2 text-start">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="careerGoal" id="goal-mba" value="MBA">
+                                                <label class="form-check-label" for="goal-mba">MBA</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="careerGoal" id="goal-pm" value="Product Manager">
+                                                <label class="form-check-label" for="goal-pm">Product Manager</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="careerGoal" id="goal-ba" value="Business Analyst">
+                                                <label class="form-check-label" for="goal-ba">Business Analyst</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Core Engineering Group -->
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="card glass-card p-3 h-100 border border-light">
+                                        <h5 class="fw-bold text-warning mb-3"><i class="fas fa-cogs me-2"></i>Core Eng.</h5>
+                                        <div class="d-flex flex-column gap-2 text-start">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="careerGoal" id="goal-me" value="Mechanical Engineer">
+                                                <label class="form-check-label" for="goal-me">Mechanical Eng.</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="careerGoal" id="goal-ce-eng" value="Civil Engineer">
+                                                <label class="form-check-label" for="goal-ce-eng">Civil Eng.</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="careerGoal" id="goal-ee" value="Electrical Engineer">
+                                                <label class="form-check-label" for="goal-ee">Electrical Eng.</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Custom Career Goal Input -->
+                            <div class="mt-4 border-top pt-4">
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="radio" name="careerGoal" id="goal-other" value="Other">
+                                    <label class="form-check-label fw-semibold text-secondary" for="goal-other">Other Career / Custom Entry</label>
+                                </div>
+                                <div class="d-none" id="customGoalInputContainer">
+                                    <label for="customCareerGoal" class="form-label">Type Your Custom Goal</label>
+                                    <input type="text" class="form-control form-control-custom" id="customCareerGoal" placeholder="e.g. Quantitative Developer, UI/UX Researcher">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Button Controls -->
+                        <div class="d-flex justify-content-between mt-5 border-top pt-4">
+                            <button type="button" class="btn btn-outline-custom d-none" id="btnPrev" onclick="navigateWizard(-1)"><i class="fas fa-chevron-left me-2"></i>Back</button>
+                            <button type="button" class="btn btn-gradient ms-auto" id="btnNext" onclick="navigateWizard(1)">Next <i class="fas fa-chevron-right ms-2"></i></button>
+                            <button type="submit" class="btn btn-gradient d-none" id="btnSubmit">Create Account <i class="fas fa-check-circle ms-2"></i></button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-4 border-top">
+        <div class="container text-center">
+            <p class="text-secondary mb-0">© 2026 EduPath AI. Developed as a B.Tech Minor Project. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>

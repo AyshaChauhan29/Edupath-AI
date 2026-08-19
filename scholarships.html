@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPath AI - Scholarship Portal</title>
+    <!-- CSS Dependencies -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header / Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Scholarship Finder Container -->
+    <div class="container py-5 animate-fade-in">
+        
+        <div class="text-center mb-5">
+            <h2 class="fw-bold display-font"><i class="fas fa-hand-holding-usd me-2 text-primary"></i>Financial Aid & Scholarships</h2>
+            <p class="text-secondary">Search and apply for national government grants, women-in-tech schemes, and merit-based corporate fellowships</p>
+        </div>
+
+        <!-- Filter and Search Bar -->
+        <div class="card glass-card p-4 border border-light shadow-sm mb-5">
+            <div class="row g-3 align-items-center">
+                <!-- Search Input -->
+                <div class="col-lg-4 col-md-5">
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-end-0 border-color"><i class="fas fa-search text-secondary"></i></span>
+                        <input type="text" class="form-control form-control-custom border-start-0" id="scholarshipSearch" placeholder="Search keywords (e.g. AICTE, Girl, Income)..." oninput="filterScholarships()">
+                    </div>
+                </div>
+
+                <!-- Filter Toggle Buttons -->
+                <div class="col-lg-8 col-md-7 text-md-end">
+                    <div class="d-flex flex-wrap gap-2 justify-content-md-end" id="filterBtnGroup">
+                        <button class="btn btn-gradient btn-sm py-2 px-3 active-filter" data-filter="all" onclick="setFilter('all', this)">All Schemes</button>
+                        <button class="btn btn-outline-custom btn-sm py-2 px-3" data-filter="Government" onclick="setFilter('Government', this)">Government</button>
+                        <button class="btn btn-outline-custom btn-sm py-2 px-3" data-filter="Technical" onclick="setFilter('Technical', this)">Technical</button>
+                        <button class="btn btn-outline-custom btn-sm py-2 px-3" data-filter="Women" onclick="setFilter('Women', this)">Women</button>
+                        <button class="btn btn-outline-custom btn-sm py-2 px-3" data-filter="Merit Based" onclick="setFilter('Merit Based', this)">Merit Based</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scholarships Grid -->
+        <div class="row g-4" id="scholarshipsContainer">
+            <!-- Cards rendered dynamically -->
+        </div>
+
+    </div>
+
+    <!-- Apply Scholarship Success Modal -->
+    <div class="modal fade" id="applyModal" tabindex="-1" aria-labelledby="applyModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card border border-light">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold display-font text-primary" id="applyModalLabel"><i class="fas fa-check-circle text-success me-2"></i>Application Initialized</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-secondary">
+                    You are being redirected to the official scholarship portal to complete your registration. Keep your academic transcript and income certificate ready for verification.
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-gradient btn-sm px-4" data-bs-dismiss="modal">Proceed</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-4 border-top mt-5">
+        <div class="container text-center">
+            <p class="text-secondary mb-0">© 2026 EduPath AI. Developed as a B.Tech Minor Project. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        let currentFilter = 'all';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!window.DataStore.getCurrentUser()) return; // session check
+            renderScholarshipsList();
+        });
+
+        function setFilter(filterType, btnEl) {
+            currentFilter = filterType;
+            
+            // Toggle active classes
+            const buttons = document.querySelectorAll('#filterBtnGroup button');
+            buttons.forEach(btn => {
+                btn.className = 'btn btn-outline-custom btn-sm py-2 px-3';
+            });
+
+            if (filterType === 'all') {
+                btnEl.className = 'btn btn-gradient btn-sm py-2 px-3';
+            } else {
+                btnEl.className = 'btn btn-gradient btn-sm py-2 px-3';
+            }
+
+            renderScholarshipsList();
+        }
+
+        function filterScholarships() {
+            renderScholarshipsList();
+        }
+
+        function renderScholarshipsList() {
+            const searchQuery = document.getElementById('scholarshipSearch').value.toLowerCase().trim();
+            const container = document.getElementById('scholarshipsContainer');
+            const data = window.SCHOLARSHIPS_DATA;
+
+            container.innerHTML = '';
+
+            // Apply filters
+            const filtered = data.filter(item => {
+                // Category Filter
+                let matchesCategory = true;
+                if (currentFilter !== 'all') {
+                    matchesCategory = item.tags.includes(currentFilter);
+                }
+
+                // Search Query Filter
+                let matchesSearch = true;
+                if (searchQuery) {
+                    matchesSearch = item.title.toLowerCase().includes(searchQuery) ||
+                                    item.description.toLowerCase().includes(searchQuery) ||
+                                    item.eligibility.toLowerCase().includes(searchQuery) ||
+                                    item.category.toLowerCase().includes(searchQuery);
+                }
+
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="fas fa-search-minus text-secondary fs-1 mb-3"></i>
+                        <h4 class="fw-bold text-secondary">No Scholarships Found</h4>
+                        <p class="text-secondary small">Try adjusting your filters or query keywords</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(item => {
+                let tagsHTML = '';
+                item.tags.forEach(tag => {
+                    let color = 'bg-primary';
+                    if (tag === 'Government') color = 'bg-success';
+                    if (tag === 'Women') color = 'bg-purple';
+                    if (tag === 'Merit Based') color = 'bg-warning text-dark';
+                    tagsHTML += `<span class="badge ${color}-subtle text-primary border rounded-pill me-1">${tag}</span>`;
+                });
+
+                const cardHTML = `
+                    <div class="col-md-6">
+                        <div class="card glass-card p-4 border border-light h-100 hover-lift d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div class="d-flex flex-wrap gap-1">${tagsHTML}</div>
+                                    <span class="badge bg-danger-subtle text-danger px-3 py-1 rounded-pill small"><i class="far fa-clock me-1"></i>Active</span>
+                                </div>
+                                <h4 class="fw-bold mb-2 text-primary display-font">${item.title}</h4>
+                                <p class="text-secondary small mb-3">${item.description}</p>
+                                
+                                <div class="row g-3 py-3 border-top border-bottom mb-4">
+                                    <div class="col-6">
+                                        <small class="text-secondary d-block">Reward Value</small>
+                                        <strong class="text-success">${item.reward}</strong>
+                                    </div>
+                                    <div class="col-6">
+                                        <small class="text-secondary d-block">Application Deadline</small>
+                                        <strong class="text-primary">${item.deadline}</strong>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <h6 class="fw-bold text-secondary mb-1 small"><i class="fas fa-info-circle me-1"></i>Eligibility Criteria:</h6>
+                                    <p class="text-secondary mb-0" style="font-size:0.85rem;">${item.eligibility}</p>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-gradient w-100 py-2" data-bs-toggle="modal" data-bs-target="#applyModal">
+                                Apply Scheme <i class="fas fa-external-link-alt ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHTML);
+            });
+        }
+    </script>
+</body>
+</html>

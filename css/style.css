@@ -1,0 +1,610 @@
+/* EduPath AI - Modern CSS Framework Override & Custom Glassmorphic Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* Variables */
+:root {
+    --primary-gradient: linear-gradient(135deg, #0d6efd 0%, #6f42c1 100%);
+    --primary-gradient-hover: linear-gradient(135deg, #0b5ed7 0%, #59359a 100%);
+    --bg-color: #f6f8fd;
+    --bg-image: radial-gradient(at 0% 0%, rgba(220, 225, 255, 0.5) 0px, transparent 50%),
+                radial-gradient(at 50% 0%, rgba(240, 230, 255, 0.5) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(225, 235, 255, 0.4) 0px, transparent 50%);
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --card-border: rgba(255, 255, 255, 0.6);
+    --text-primary: #1e1e38;
+    --text-secondary: #5e6278;
+    --border-color: rgba(230, 233, 245, 1);
+    --nav-bg: rgba(255, 255, 255, 0.8);
+    --kpi-bg: rgba(255, 255, 255, 0.85);
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.07), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="dark"] {
+    --bg-color: #060814;
+    --bg-image: radial-gradient(at 0% 0%, rgba(13, 110, 253, 0.15) 0px, transparent 50%),
+                radial-gradient(at 50% 0%, rgba(111, 66, 193, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(13, 110, 253, 0.1) 0px, transparent 50%);
+    --card-bg: rgba(18, 22, 47, 0.65);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-primary: #f1f3f9;
+    --text-secondary: #a1a5b7;
+    --border-color: rgba(255, 255, 255, 0.06);
+    --nav-bg: rgba(6, 8, 20, 0.8);
+    --kpi-bg: rgba(26, 32, 66, 0.65);
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+/* Global Reset & Base */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    background-image: var(--bg-image);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease, background-image 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6, .display-font {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+}
+
+/* Glassmorphism Styles */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.glass-navbar {
+    background: var(--nav-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--card-border);
+    box-shadow: var(--shadow-sm);
+    z-index: 1000;
+    transition: background-color 0.3s ease;
+}
+
+/* Custom Gradients & UI Elements */
+.bg-gradient-primary {
+    background: var(--primary-gradient);
+    color: white;
+}
+
+.btn-gradient {
+    background: var(--primary-gradient);
+    border: none;
+    color: white;
+    font-weight: 500;
+    padding: 10px 24px;
+    border-radius: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2);
+}
+
+.btn-gradient:hover {
+    background: var(--primary-gradient-hover);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.35);
+}
+
+.btn-gradient:active {
+    transform: translateY(0);
+}
+
+.btn-outline-custom {
+    border: 1.5px solid var(--border-color);
+    color: var(--text-primary);
+    background: transparent;
+    font-weight: 500;
+    padding: 10px 24px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-custom:hover {
+    border-color: #0d6efd;
+    background-color: rgba(13, 110, 253, 0.08);
+    color: #0d6efd;
+}
+
+/* Hover Animations */
+.hover-lift {
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Form Controls Custom */
+.form-control-custom {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+[data-theme="light"] .form-control-custom {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.form-control-custom:focus {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #0d6efd;
+    color: var(--text-primary);
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+[data-theme="light"] .form-control-custom:focus {
+    background: #ffffff;
+}
+
+.form-label {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* 4-Step Registration Wizard */
+.wizard-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.wizard-steps::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: var(--border-color);
+    z-index: 1;
+}
+
+.wizard-progress-bar {
+    position: absolute;
+    top: 20px;
+    left: 10%;
+    height: 3px;
+    background: var(--primary-gradient);
+    z-index: 1;
+    transition: width 0.4s ease;
+    width: 0%;
+}
+
+.wizard-step-node {
+    width: 40px;
+    height: 40px;
+    background: var(--bg-color);
+    border: 3px solid var(--border-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    z-index: 2;
+    transition: all 0.3s ease;
+    color: var(--text-secondary);
+}
+
+.wizard-step-node.active {
+    border-color: #0d6efd;
+    background: #0d6efd;
+    color: white;
+    box-shadow: 0 0 15px rgba(13, 110, 253, 0.4);
+}
+
+.wizard-step-node.completed {
+    border-color: #198754;
+    background: #198754;
+    color: white;
+}
+
+.wizard-step-label {
+    font-size: 0.8rem;
+    margin-top: 5px;
+    font-weight: 500;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.wizard-step-container {
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.wizard-step-container.active .wizard-step-label {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Skills tags styles */
+.skill-tag {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(13, 110, 253, 0.15);
+    color: #0d6efd;
+    padding: 6px 12px;
+    border-radius: 20px;
+    margin: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid rgba(13, 110, 253, 0.25);
+    transition: all 0.2s ease;
+}
+
+[data-theme="dark"] .skill-tag {
+    background: rgba(13, 110, 253, 0.2);
+    color: #5da0ff;
+    border-color: rgba(13, 110, 253, 0.3);
+}
+
+.skill-tag .btn-close-skill {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 0.8rem;
+    margin-left: 6px;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.skill-tag .btn-close-skill:hover {
+    color: #dc3545;
+}
+
+.suggested-skill-tag {
+    cursor: pointer;
+    background: var(--border-color);
+    color: var(--text-primary);
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin: 4px;
+    font-size: 0.85rem;
+    display: inline-block;
+    transition: all 0.2s ease;
+}
+
+.suggested-skill-tag:hover {
+    background: rgba(13, 110, 253, 0.1);
+    color: #0d6efd;
+}
+
+/* EduBot Floating Chatbot */
+#edubot-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+#edubot-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    box-shadow: 0 8px 24px rgba(111, 66, 193, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#edubot-btn:hover {
+    transform: scale(1.1) rotate(10deg);
+}
+
+#edubot-window {
+    width: 360px;
+    height: 500px;
+    margin-bottom: 15px;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    animation: slideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.chat-header {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 15px;
+    font-weight: 600;
+}
+
+.chat-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    background: var(--bg-color);
+}
+
+.chat-message {
+    margin-bottom: 12px;
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.message-bot {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+}
+
+.message-user {
+    background: #0d6efd;
+    color: white;
+    align-self: flex-end;
+    margin-left: auto;
+    border-bottom-right-radius: 2px;
+}
+
+.chat-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 10px;
+    border-top: 1px solid var(--border-color);
+    background: var(--card-bg);
+}
+
+.chat-suggest-btn {
+    font-size: 0.8rem;
+    background: rgba(13, 110, 253, 0.08);
+    color: #0d6efd;
+    border: 1px solid rgba(13, 110, 253, 0.15);
+    border-radius: 15px;
+    padding: 4px 10px;
+    margin: 3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.chat-suggest-btn:hover {
+    background: #0d6efd;
+    color: white;
+}
+
+.chat-footer {
+    padding: 10px;
+    border-top: 1px solid var(--border-color);
+    background: var(--card-bg);
+    display: flex;
+}
+
+/* KPI Dashboard Cards */
+.kpi-card {
+    border-left: 5px solid #0d6efd;
+    background: var(--kpi-bg);
+}
+
+.kpi-card.purple { border-left-color: #6f42c1; }
+.kpi-card.success { border-left-color: #198754; }
+.kpi-card.warning { border-left-color: #ffc107; }
+
+.kpi-number {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Custom Checkbox Checklist for Roadmaps */
+.roadmap-checklist-item {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.roadmap-checklist-item:hover {
+    background-color: rgba(13, 110, 253, 0.03);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Assessment Card & Custom Radio */
+.assessment-option-card {
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 12px;
+}
+
+.assessment-option-card:hover {
+    border-color: #0d6efd;
+    background-color: rgba(13, 110, 253, 0.04);
+}
+
+.assessment-option-card.selected {
+    border-color: #0d6efd;
+    background-color: rgba(13, 110, 253, 0.08);
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+/* Hero Section Graphics CSS */
+.hero-visual {
+    position: relative;
+    width: 100%;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.circle-bg {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: var(--primary-gradient);
+    filter: blur(50px);
+    opacity: 0.45;
+    animation: rotateBlur 15s infinite linear;
+}
+
+.hero-dashboard-preview {
+    z-index: 2;
+    transform: perspective(1000px) rotateY(-15deg) rotateX(8deg);
+    box-shadow: var(--shadow-lg), 0 30px 60px rgba(0, 0, 0, 0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.5s ease;
+}
+
+.hero-dashboard-preview:hover {
+    transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.03);
+}
+
+@keyframes rotateBlur {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -30px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.95); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+/* Animations */
+.animate-fade-in {
+    animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Achievement Badges */
+.badge-item {
+    text-align: center;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.badge-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.badge-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--primary-gradient);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(111, 66, 193, 0.2);
+}
+
+.badge-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 3px;
+    color: var(--text-primary);
+}
+
+.badge-desc {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.badge-item.locked {
+    opacity: 0.5;
+    filter: grayscale(1);
+}
+
+.badge-item.locked .badge-icon-wrapper {
+    background: var(--border-color);
+    box-shadow: none;
+    color: var(--text-secondary);
+}
+
+/* Custom Table Dark Theme */
+.table-custom {
+    color: var(--text-primary);
+}
+
+.table-custom th {
+    border-bottom: 2px solid var(--border-color);
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.table-custom td {
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
